@@ -1,0 +1,11 @@
+{
+  "name": "multi-ai-setup",
+  "version": "0.1.0",
+  "description": "초보자용: Claude Code + ChatGPT(Codex) + Gemini 교차 확인 환경을 명령 한 줄로 설치",
+  "type": "module",
+  "bin": { "multi-ai-setup": "bin/multi-ai-setup.mjs" },
+  "files": ["bin", "src"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
