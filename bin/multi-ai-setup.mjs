@@ -7,7 +7,7 @@ const args = process.argv.slice(2);
 if (args.includes("--help") || args.includes("-h")) {
   console.log(`multi-ai-setup — Claude Code + ChatGPT + Gemini 교차 확인 환경 설치
 
-사용법:  npx github:JiManKim/multi-ai-setup [--dry-run]
+사용법:  npx multi-ai-setup [--dry-run]
   --dry-run   아무것도 바꾸지 않고 할 일만 보여 줍니다`);
   process.exit(0);
 }
