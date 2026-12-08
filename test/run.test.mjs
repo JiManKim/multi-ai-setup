@@ -32,3 +32,9 @@ test("exists", async () => {
   assert.equal(await exists("node"), true);
   assert.equal(await exists("definitely-not-a-cmd-xyz"), false);
 });
+test("failed command shows its error output", async () => {
+  const lines = [];
+  const r = await run('node -e "console.error(\'boom-err\'); process.exit(3)"', { log: (s) => lines.push(s) });
+  assert.equal(r.ok, false);
+  assert.ok(lines.slice(1).some((l) => l.includes("boom-err")), lines.join("|"));
+});

@@ -90,7 +90,8 @@ export function makeSteps({ dryRun = false, home, log = console.log }) {
         log(`▶ ${claudeMd} 에 규칙 추가`);
         if (dryRun) return true;
         mkdirSync(join(home, ".claude"), { recursive: true });
-        if (existsSync(claudeMd)) copyFileSync(claudeMd, `${claudeMd}.bak-multi-ai-setup`);
+        const bak = `${claudeMd}.bak-multi-ai-setup`;
+        if (existsSync(claudeMd) && !existsSync(bak)) copyFileSync(claudeMd, bak); // keep the very first original
         writeFileSync(claudeMd, mergeRules(readOr(claudeMd, ""), rules));
         return true;
       },

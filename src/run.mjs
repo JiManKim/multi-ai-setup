@@ -5,12 +5,18 @@ export function run(command, { dryRun = false, interactive = false, cwd, log = c
   log(`▶ ${command}`);
   if (dryRun) return Promise.resolve({ ok: true, code: 0, stdout: "" });
   return new Promise((resolve) => {
-    let stdout = "";
+    let stdout = "", stderr = "";
     const child = spawn(command, { shell: true, cwd, stdio: interactive ? "inherit" : "pipe", windowsHide: true });
     child.stdout?.on("data", (d) => (stdout += d));
-    child.stderr?.resume(); // drain so a chatty command can't block
-    child.on("error", () => resolve({ ok: false, code: null, stdout }));
-    child.on("close", (code) => resolve({ ok: code === 0, code, stdout }));
+    child.stderr?.on("data", (d) => (stderr = (stderr + d).slice(-2000))); // keep the tail only
+    const fail = (code) => {
+      // show why it failed, so a beginner has something to search for
+      const tail = (stderr || stdout).trim().split(/\r?\n/).slice(-5);
+      for (const line of tail) if (line) log(`  ${line}`);
+      resolve({ ok: false, code, stdout });
+    };
+    child.on("error", () => fail(null));
+    child.on("close", (code) => (code === 0 ? resolve({ ok: true, code, stdout }) : fail(code)));
   });
 }
 

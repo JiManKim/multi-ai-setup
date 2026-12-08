@@ -19,3 +19,17 @@ test("steps are in spec order", () => {
   const ids = makeSteps({ home: "/tmp/h", dryRun: true, log: () => {} }).map((s) => s.id);
   assert.deepEqual(ids, ["node", "claude", "codex", "codexLogin", "gemini", "geminiLogin", "codexPlugin", "rules", "verify"]);
 });
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+test("re-run keeps the first backup (original file)", async () => {
+  const home = mkdtempSync(join(tmpdir(), "mas-home-"));
+  mkdirSync(join(home, ".claude"));
+  const md = join(home, ".claude", "CLAUDE.md");
+  writeFileSync(md, "original\n");
+  const rules = () => makeSteps({ home, log: () => {} }).find((s) => s.id === "rules");
+  await rules().run();
+  writeFileSync(md, "changed\n"); // user removed our block and edited the file
+  await rules().run();
+  assert.equal(readFileSync(md + ".bak-multi-ai-setup", "utf8"), "original\n");
+});
