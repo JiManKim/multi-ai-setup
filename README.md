@@ -29,13 +29,13 @@
 PowerShell(Windows) 또는 터미널(Mac/Linux)에서:
 
 ```powershell
-npx github:<계정>/multi-ai-setup
+npx github:JiManKim/multi-ai-setup
 ```
 
 미리보기만 하려면 (아무것도 바꾸지 않음):
 
 ```powershell
-npx github:<계정>/multi-ai-setup --dry-run
+npx github:JiManKim/multi-ai-setup --dry-run
 ```
 
 ## 화면에서 하는 일
@@ -94,7 +94,7 @@ npm test
 **multi-ai-setup** sets up Claude Code as the lead AI that cross-checks every answer with ChatGPT (via the Codex CLI) and Gemini (via the Gemini CLI) — in one command, with Korean step-by-step guidance for beginners.
 
 ```powershell
-npx github:<account>/multi-ai-setup          # add --dry-run to preview
+npx github:JiManKim/multi-ai-setup          # add --dry-run to preview
 ```
 
 It installs Claude Code, Codex CLI and Gemini CLI if missing, walks you through the ChatGPT and Google logins (in your browser — no API keys are asked for or stored), installs the Codex plugin for Claude Code, adds a marked rules block to `~/.claude/CLAUDE.md` (backed up first, rest of the file untouched), and verifies both helpers answer. Safe to re-run: finished steps are skipped. Requires Node.js 20+. Zero dependencies. MIT license.
