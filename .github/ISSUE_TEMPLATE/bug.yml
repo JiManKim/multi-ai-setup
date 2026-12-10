@@ -1,0 +1,45 @@
+name: 🐛 문제 신고 (Bug report)
+description: 설치나 실행이 잘 안 될 때
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        신고해 주셔서 고맙습니다! 초보자도 괜찮아요. 아는 만큼만 적어 주세요.
+        ⚠️ API 키, 비밀번호, 이메일 같은 개인 정보는 지워 주세요.
+  - type: dropdown
+    id: os
+    attributes:
+      label: 운영체제 (OS)
+      options: [Windows, macOS, Linux, 기타 / Other]
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js 버전
+      description: 터미널에서 `node -v` 를 실행한 결과
+      placeholder: v22.12.0
+  - type: dropdown
+    id: step
+    attributes:
+      label: 어느 단계에서 멈췄나요? (Which step?)
+      options:
+        - 1 Node.js 확인
+        - 2 Claude Code 설치
+        - 3 Codex 설치
+        - 4 ChatGPT 로그인
+        - 5 Gemini 설치
+        - 6 Google 로그인 / 폴더 신뢰
+        - 7 Codex 플러그인
+        - 8 CLAUDE.md 규칙
+        - 9 응답 확인
+        - 설치 후 사용 중 (After install)
+  - type: textarea
+    id: what
+    attributes:
+      label: 무슨 일이 있었나요? (What happened?)
+      description: 화면에 나온 오류 메시지를 그대로 붙여 넣어 주세요.
+      render: text
+    validations:
+      required: true

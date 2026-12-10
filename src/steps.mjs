@@ -1,13 +1,15 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync, copyFileSync } from "node:fs";
-import { join, resolve, sep } from "node:path";
+import path, { join } from "node:path";
 import { run, exists } from "./run.mjs";
 import { mergeRules, hasRules, RULES_PATH } from "./claudeMd.mjs";
 
 export const GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 // Gemini stores trusted folders as lowercase forward-slash paths on Windows.
+// Use the path rules of the target platform (not the host), so this also behaves the same in CI on Linux/macOS.
 const norm = (p, platform) => {
-  const r = resolve(p).split(sep).join("/");
+  const P = platform === "win32" ? path.win32 : path.posix;
+  const r = P.resolve(p).split(P.sep).join("/");
   return platform === "win32" ? r.toLowerCase() : r;
 };
 export function isTrusted(trustedJson, dir, platform = process.platform) {
