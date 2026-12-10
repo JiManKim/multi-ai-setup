@@ -13,3 +13,14 @@ export function mergeRules(existing, rules) {
   const sep = existing === "" || existing.endsWith("\n") ? "" : "\n";
   return `${existing}${sep}${block}\n`;
 }
+
+// Take our block (and the newline right after it) out; everything else is kept byte-for-byte.
+export function removeRules(existing) {
+  const s = existing.indexOf(START);
+  const e = existing.indexOf(END, s);
+  if (s === -1 || e === -1) return existing;
+  let after = e + END.length;
+  if (existing.startsWith("\r\n", after)) after += 2;
+  else if (existing[after] === "\n") after += 1;
+  return existing.slice(0, s) + existing.slice(after);
+}

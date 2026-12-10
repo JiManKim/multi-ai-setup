@@ -1,0 +1,14 @@
+name: 💡 아이디어 (Feature idea)
+description: 있으면 좋겠는 기능
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: 어떤 기능이 있으면 좋을까요? (What would help?)
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 왜 필요한가요? (Why?)

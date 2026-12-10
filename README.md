@@ -1,5 +1,12 @@
 # multi-ai-setup — 쉬운 클로드 연동
 
+[![npm](https://img.shields.io/npm/v/multi-ai-setup)](https://www.npmjs.com/package/multi-ai-setup)
+[![test](https://github.com/JiManKim/multi-ai-setup/actions/workflows/test.yml/badge.svg)](https://github.com/JiManKim/multi-ai-setup/actions/workflows/test.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+
+**한국어** · [English](README.en.md)
+
 **명령 한 줄로** Claude Code가 메인이 되고, ChatGPT와 Gemini가 답을 함께 확인하는 환경을 만들어 줍니다.
 초보자를 위해 단계마다 무엇을 하는지 한국어로 설명하고, 진행할지 물어봅니다.
 
@@ -10,6 +17,13 @@
 ```
 
 <!-- 데모 화면: docs/demo.png 를 추가하세요 -->
+
+### 왜 쓰나요?
+
+- **AI 한 개보다 덜 틀립니다.** Claude가 답하기 전에 ChatGPT·Gemini에게 물어보고, 서로 다르면 Claude가 확인해서 고칩니다.
+- **API 키가 필요 없습니다.** 이미 가진 ChatGPT·Google 계정으로 브라우저에서 로그인만 하면 됩니다.
+- **초보자용입니다.** 9단계를 하나씩 한국어로 설명하고, 할지 말지 물어봅니다. 다시 실행하면 끝난 단계는 건너뜁니다.
+- **안전하게 되돌릴 수 있습니다.** 기존 설정은 백업하고, `--uninstall` 한 번이면 넣은 규칙만 지워집니다.
 
 ---
 
@@ -40,6 +54,16 @@ npx multi-ai-setup
 npx multi-ai-setup --dry-run
 ```
 
+### 옵션
+
+| 옵션 | 하는 일 |
+|---|---|
+| `--dry-run` | 아무것도 바꾸지 않고 할 일만 보여 주기 |
+| `-y`, `--yes` | 설치 질문에 모두 '예' (로그인은 직접) |
+| `--uninstall` | `~/.claude/CLAUDE.md` 에 넣은 규칙만 지우기 |
+| `-v`, `--version` | 버전 보기 |
+| `-h`, `--help` | 도움말 |
+
 ## 화면에서 하는 일
 
 질문이 나오면 **엔터 = 예** 입니다. 이미 된 단계는 자동으로 건너뜁니다.
@@ -64,7 +88,7 @@ npx multi-ai-setup --dry-run
 
 ## 되돌리기
 
-- 규칙 지우기: `~/.claude/CLAUDE.md` 에서 `<!-- multi-ai-setup:start -->` 부터 `<!-- multi-ai-setup:end -->` 까지 삭제
+- 규칙 지우기: `npx multi-ai-setup --uninstall` (직접 지우려면 `~/.claude/CLAUDE.md` 에서 `<!-- multi-ai-setup:start -->` 부터 `<!-- multi-ai-setup:end -->` 까지 삭제)
 - 원래 파일로: `~/.claude/CLAUDE.md.bak-multi-ai-setup` 을 `CLAUDE.md` 로 이름 바꾸기
 - 프로그램 지우기: `npm uninstall -g @openai/codex @google/gemini-cli`
 
@@ -87,16 +111,10 @@ Claude Code에서:
 ```powershell
 npm test
 ```
-외부 패키지 없이 Node.js 내장 모듈만 씁니다. 구조: `bin/` 진입점 · `src/steps.mjs` 단계 정의 · `src/runner.mjs` 단계 실행 · `src/run.mjs` 명령 실행 · `src/claudeMd.mjs` 규칙 병합.
+외부 패키지 없이 Node.js 내장 모듈만 씁니다. 구조: `bin/` 진입점 · `src/cli.mjs` 옵션 · `src/steps.mjs` 단계 정의 · `src/runner.mjs` 단계 실행 · `src/run.mjs` 명령 실행 · `src/claudeMd.mjs` 규칙 병합·제거 · `src/uninstall.mjs` 되돌리기.
+
+기여는 언제나 환영입니다 → [CONTRIBUTING.md](CONTRIBUTING.md). 도움이 됐다면 ⭐ 하나 눌러 주세요!
 
 ---
 
-## English
-
-**multi-ai-setup** sets up Claude Code as the lead AI that cross-checks every answer with ChatGPT (via the Codex CLI) and Gemini (via the Gemini CLI) — in one command, with Korean step-by-step guidance for beginners.
-
-```powershell
-npx multi-ai-setup          # add --dry-run to preview
-```
-
-It installs Claude Code, Codex CLI and Gemini CLI if missing, walks you through the ChatGPT and Google logins (in your browser — no API keys are asked for or stored), installs the Codex plugin for Claude Code, adds a marked rules block to `~/.claude/CLAUDE.md` (backed up first, rest of the file untouched), and verifies both helpers answer. Safe to re-run: finished steps are skipped. Requires Node.js 20+. Zero dependencies. MIT license.
+**English:** see [README.en.md](README.en.md).
