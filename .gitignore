@@ -1,3 +1,11 @@
 node_modules/
 .superpowers/
 .superpowers-ledger.md
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*secret*
+*credential*
+CLAUDE.md
