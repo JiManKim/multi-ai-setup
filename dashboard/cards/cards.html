@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AI 사무실 소개 카드 (1080x1920)</title>
+<style>
+  :root { --bg:#0b1220; --panel:#131d33; --text:#f1f5f9; --sub:#9fb0c8; --accent:#4ade80; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#000; font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+  .card { position:relative; width:1080px; height:1920px; overflow:hidden; margin:0 auto 40px;
+          background:radial-gradient(ellipse at 50% 30%, #162447 0%, var(--bg) 70%); color:var(--text);
+          display:flex; flex-direction:column; justify-content:center; padding:0 80px; }
+  h1 { word-break:keep-all; font-size:76px; line-height:1.25; font-weight:800; letter-spacing:-1px; }
+  h1 em { font-style:normal; color:var(--accent); }
+  p.body { margin-top:28px; font-size:44px; line-height:1.4; color:var(--sub); max-height:124px; overflow:hidden; text-wrap:balance; word-break:keep-all; }
+  .shot { margin-top:100px; width:calc(100% + 120px); margin-left:-60px; border-radius:32px; overflow:hidden; border:2px solid #263553;
+          box-shadow:0 24px 60px rgba(0,0,0,.5); background:var(--panel); }
+  .shot img { display:block; width:100%; height:auto; }
+  .crop { width:100%; background-repeat:no-repeat; image-rendering:pixelated; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0; padding:24px; }
+  .grid div { height:310px; overflow:hidden; display:flex; align-items:center; justify-content:flex-start; }
+  .grid img { width:400%; max-width:none; height:auto; image-rendering:pixelated; flex:none; }
+  .duo { display:flex; align-items:center; justify-content:space-between; }
+  .duo .crop { flex:none; }
+  .note { position:absolute; left:80px; bottom:110px; font-size:30px; color:var(--sub); }
+  .page { position:absolute; right:160px; bottom:110px; font-size:34px; font-weight:700; color:var(--sub); }
+</style>
+</head>
+<body>
+
+<section class="card" id="card1" style="padding-bottom:170px;">
+  <h1>내 <em>사무실</em>에서<br>일하는 AI 직원 9명</h1>
+  <p class="body">코딩을 몰라도 웹 화면에 AI 사무실을 만들었어요</p>
+  <div class="shot"><div class="crop" style="height:781px;background-image:url(../assets/capture-office-1440.png);background-size:100% auto;background-position:0 0;"></div></div>
+  <span class="note">화면 속 작업 글은 예시 문장이에요</span>
+  <span class="page">1 / 6</span>
+</section>
+
+<section class="card" id="card2">
+  <h1>캐릭터부터 정해요</h1>
+  <p class="body">AI 직원 9명의 얼굴과 옷을 한 장에 그려요</p>
+  <div class="shot" style="background:none;border:none;box-shadow:none;border-radius:0;"><img src="../assets/character-sheet-dark.png" alt="캐릭터 시트" style="padding:16px 0;"></div>
+  <span class="page">2 / 6</span>
+</section>
+
+<section class="card" id="card3">
+  <h1>한 명씩 잘라 저장해요</h1>
+  <p class="body">그림 한 장을 9개로 잘라 직원마다 파일로 만들어요</p>
+  <div class="shot grid" style="background:none;border:none;box-shadow:none;border-radius:0;">
+    <div><img src="../assets/chars/char-0.png" alt=""></div>
+    <div><img src="../assets/chars/char-1.png" alt=""></div>
+    <div><img src="../assets/chars/char-2.png" alt=""></div>
+    <div><img src="../assets/chars/char-3.png" alt=""></div>
+    <div><img src="../assets/chars/char-4.png" alt=""></div>
+    <div><img src="../assets/chars/char-5.png" alt=""></div>
+    <div><img src="../assets/chars/char-6.png" alt=""></div>
+    <div><img src="../assets/chars/char-7.png" alt=""></div>
+    <div><img src="../assets/chars/char-8.png" alt=""></div>
+  </div>
+  <span class="page">3 / 6</span>
+</section>
+
+<section class="card" id="card4">
+  <h1>웹 화면에 사무실 그리기</h1>
+  <p class="body">책상과 직원을 놓아 움직이는 사무실을 만들어요</p>
+  <div class="shot"><div class="crop" style="height:663px;background-image:url(../assets/capture-office-1440.png);background-size:1525px auto;background-position:-430px -424px;"></div></div>
+  <span class="note">화면 속 작업 글은 예시 문장이에요</span>
+  <span class="page">4 / 6</span>
+</section>
+
+<section class="card" id="card5" style="padding-bottom:140px;">
+  <h1>일하는 사람 명단과 서류</h1>
+  <p class="body">누가 일하는지 왼쪽 명단에서 한눈에 봐요</p>
+  <div class="shot duo">
+    <div class="crop" style="width:429px;height:925px;background-image:url(../assets/capture-office-1440.png);background-size:1719px auto;background-position:-26px -142px;"></div>
+    <div class="crop" style="width:595px;height:184px;border-radius:20px;border:2px solid #263553;background-image:url(../assets/capture-office-1440.png);background-size:1161px auto;background-position:-327px -322px;"></div>
+  </div>
+  <span class="note">화면 속 작업 글은 예시 문장이에요</span>
+  <span class="page">5 / 6</span>
+</section>
+
+<section class="card" id="card6">
+  <h1>스킬로 저장하면 끝</h1>
+  <p class="body">다음에도 같은 사무실을 한&nbsp;번에 다시 만들 수 있어요</p>
+  <div class="shot duo" style="align-items:flex-start;gap:16px;justify-content:flex-start;background:none;border:none;box-shadow:none;border-radius:0;">
+    <div class="crop" style="width:282px;height:607px;flex:none;border-radius:24px;border:2px solid #263553;background-color:#131d33;background-image:url(../assets/capture-office-1440.png);background-size:1128px auto;background-position:-17px -93px;"></div>
+    <div class="crop" style="width:738px;height:490px;flex:none;margin-top:58px;border-radius:24px;border:2px solid #263553;background-color:#131d33;background-image:url(../assets/capture-office-1440.png);background-size:1128px auto;background-position:-346px -313px;"></div>
+  </div>
+  <span class="note">화면 속 작업 글은 예시 문장이에요</span>
+  <span class="page">6 / 6</span>
+</section>
+
+</body>
+</html>
